@@ -5,7 +5,11 @@ This page will walk you through how to import the data from the server onto your
 If there is no up-to-date backup of the data on the server, first connect to it and run:
 
 ````
-pg_dump --exclude-table=django_migrations --exclude-table=django_content_type --exclude-table=auth_permission --username postgres --data-only > ~/pg_dumps/$(date +%Y-%m-%d).sql
+pg_dump --exclude-table=django_migrations \
+  --exclude-table=django_content_type \
+  --exclude-table=auth_permission \
+  --username postgres \
+  --data-only > ~/pg_dumps/$(date +%Y-%m-%d).sql
 ````
 
 This will create a file in `~/pg_dumps/` with the date appended. Copy the file to your local machine using `scp`.
