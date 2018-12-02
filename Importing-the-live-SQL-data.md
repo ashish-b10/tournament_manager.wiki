@@ -22,8 +22,9 @@ If you are using PostgreSQL, first recreate the existing database - note that **
 
     dropdb tmdb; createdb tmdb
 
-Next, we must apply the appropriate database schema. The database on the server is currently using the `0004_teammatch_competing` schema, so that is the one we must apply:
+Next, we must apply the appropriate database schema. First, we apply the full Django database schema. Then, we must revert the version of the `tmdb` project to the `0004_teammatch_competing` schema as that is the one presently configured on the server:
 
+    python3 manage.py migrate
     python3 manage.py migrate tmdb 0004_teammatch_competing
 
 Finally, import the data from the server:
