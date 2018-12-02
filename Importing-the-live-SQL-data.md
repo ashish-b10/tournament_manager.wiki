@@ -28,7 +28,7 @@ Next, we must apply the appropriate database schema. The database on the server 
 
 Finally, import the data from the server:
 
-    psql -d tmdb -f `2018-12-01.sql`
+    psql -d tmdb -f 2018-12-01.sql
 
 At this point, the local database should be equivalent to the one running on the server. However, if you are interested in performing continued development, should apply recent migrations like so:
 
